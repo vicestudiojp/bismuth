@@ -172,8 +172,14 @@ body {
   flex-direction: column;
 }
 
-/* ビスマス結晶の虹色をヘッダーの下線に */
+/* ビスマス結晶の虹色をヘッダーの下線に。
+   ヘッダーはスクロールしても画面上端に残す（bismuth-357）。下を流れるボードが透けないよう背景を塗り、
+   z-index はモーダル（10）・右クリックメニュー（20）より下にする */
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg);
   display: flex;
   align-items: center;
   gap: 12px;
